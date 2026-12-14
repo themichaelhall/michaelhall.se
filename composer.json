@@ -1,8 +1,8 @@
 {
+    "name": "michaelhall/michaelhall-se",
+    "description": "My homepage",
     "type": "project",
     "license": "proprietary",
-    "minimum-stability": "stable",
-    "prefer-stable": true,
     "require": {
         "php": ">=8.4",
         "ext-ctype": "*",
@@ -14,8 +14,7 @@
         "symfony/runtime": "8.2.*",
         "symfony/yaml": "8.2.*"
     },
-    "require-dev": {
-    },
+    "require-dev": {},
     "config": {
         "allow-plugins": {
             "php-http/discovery": true,
