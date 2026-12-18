@@ -4,8 +4,56 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cc6972ed0ae03fe853dadfb0a5ab7990",
+    "content-hash": "255793c60ad70e3a49d2e6454ff13ddd",
     "packages": [
+        {
+            "name": "datatypes/datatypes",
+            "version": "v3.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/themichaelhall/datatypes.git",
+                "reference": "93106a62e9db07407fabd187b05ecd0b1f5a2a9d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/themichaelhall/datatypes/zipball/93106a62e9db07407fabd187b05ecd0b1f5a2a9d",
+                "reference": "93106a62e9db07407fabd187b05ecd0b1f5a2a9d",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "DataTypes\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Michael Hall",
+                    "homepage": "https://michaelhall.se/"
+                }
+            ],
+            "description": "Data type classes for PHP",
+            "keywords": [
+                "data",
+                "types"
+            ],
+            "support": {
+                "issues": "https://github.com/themichaelhall/datatypes/issues",
+                "source": "https://github.com/themichaelhall/datatypes/tree/v3.1.0"
+            },
+            "time": "2025-01-15T20:02:58+00:00",
+            "published-time": "2025-01-15T20:11:04+00:00"
+        },
         {
             "name": "psr/cache",
             "version": "3.0.0",
