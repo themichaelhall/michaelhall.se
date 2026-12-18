@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "48d96cd55a0d5129faa5c87a3db2bf4f",
+    "content-hash": "cc6972ed0ae03fe853dadfb0a5ab7990",
     "packages": [
         {
             "name": "psr/cache",
@@ -1206,80 +1206,6 @@
             ],
             "time": "2026-12-14T11:32:11+00:00",
             "published-time": "2026-12-16T08:38:22+00:00"
-        },
-        {
-            "name": "symfony/flex",
-            "version": "v2.12.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/flex.git",
-                "reference": "3d37e8597c2290c095433b4260563986f857a274"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/symfony/flex/zipball/3d37e8597c2290c095433b4260563986f857a274",
-                "reference": "3d37e8597c2290c095433b4260563986f857a274",
-                "shasum": ""
-            },
-            "require": {
-                "composer-plugin-api": "^2.1",
-                "php": ">=8.1"
-            },
-            "conflict": {
-                "composer/semver": "<1.7.2",
-                "symfony/dotenv": "<5.4"
-            },
-            "require-dev": {
-                "composer/composer": "^2.1",
-                "phpunit/phpunit": "^12.4",
-                "symfony/dotenv": "^6.4.41|^7.4.13|^8.0.13",
-                "symfony/filesystem": "^6.4|^7.4|^8.0",
-                "symfony/process": "^6.4|^7.4|^8.0"
-            },
-            "type": "composer-plugin",
-            "extra": {
-                "class": "Symfony\\Flex\\Flex"
-            },
-            "autoload": {
-                "psr-4": {
-                    "Symfony\\Flex\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Fabien Potencier",
-                    "email": "fabien.potencier@gmail.com"
-                }
-            ],
-            "description": "Composer plugin for Symfony",
-            "support": {
-                "issues": "https://github.com/symfony/flex/issues",
-                "source": "https://github.com/symfony/flex/tree/v2.12.0"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-10-29T17:24:46+00:00",
-            "published-time": "2026-10-29T17:26:51+00:00"
         },
         {
             "name": "symfony/framework-bundle",
