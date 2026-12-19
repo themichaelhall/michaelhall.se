@@ -8,6 +8,7 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "datatypes/datatypes": "3.*",
+        "monolog/monolog": "2.*",
         "symfony/console": "8.*",
         "symfony/dotenv": "8.*",
         "symfony/framework-bundle": "8.*",
