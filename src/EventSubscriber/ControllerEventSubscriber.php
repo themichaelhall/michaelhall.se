@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\EventSubscriber;
 
+use App\Core\Helpers\Logger;
 use App\Controller\BaseController;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -30,6 +31,8 @@ class ControllerEventSubscriber implements EventSubscriberInterface
     public function onPreActionEvent(ControllerEvent $controllerEvent): void
     {
         $controller = $controllerEvent->getController();
+
+        Logger::instance()->info('New request for ' . $controllerEvent->getRequest()->getUri());
 
         if (is_array($controller) && $controller[0] instanceof BaseController) {
             $controller[0]->onPreActionEvent($controllerEvent);
