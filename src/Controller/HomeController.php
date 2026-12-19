@@ -21,7 +21,7 @@ class HomeController extends BaseController
         return $this->render(
             'home/index.html.twig',
             [
-                'StaticFiles' => $this->getStaticFilesUrl(),
+                'StaticFiles' => $this->staticFilesUrl,
             ]
         );
     }

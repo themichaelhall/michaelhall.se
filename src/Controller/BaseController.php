@@ -35,15 +35,7 @@ abstract class BaseController extends AbstractController
     }
 
     /**
-     * Returns the Url for the static files.
-     */
-    protected function getStaticFilesUrl(): UrlInterface
-    {
-        return $this->staticFilesUrl;
-    }
-
-    /**
      * Static files url.
      */
-    private UrlInterface $staticFilesUrl;
+    protected private(set) UrlInterface $staticFilesUrl;
 }
