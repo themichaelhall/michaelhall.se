@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Repository\Repository;
 use DataTypes\Net\Host;
 use DataTypes\Net\Url;
 use DataTypes\Net\UrlInterface;
@@ -21,6 +22,12 @@ abstract class BaseController extends AbstractController
      */
     public function onPreActionEvent(ControllerEvent $controllerEvent): void
     {
+        Repository::init(
+            $_ENV['DATABASE_CONNECTION_STRING'],
+            $_ENV['DATABASE_USER'],
+            $_ENV['DATABASE_PASSWORD'],
+        );
+
         $requestUrl = Url::parse($controllerEvent->getRequest()->getUri());
 
         $this->staticFilesUrl = Url::fromParts(
