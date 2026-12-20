@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3eec6cd06a8619a0f944b524226dcc57",
+    "content-hash": "e14bb7830c09e9e58c43af6325da5609",
     "packages": [
         {
             "name": "datatypes/datatypes",
@@ -53,6 +53,55 @@
             },
             "time": "2025-01-15T20:02:58+00:00",
             "published-time": "2025-01-15T20:11:04+00:00"
+        },
+        {
+            "name": "michaelhall/coredump",
+            "version": "v2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/themichaelhall/coredump.git",
+                "reference": "bfd4ad94a0ae15cf735626dcdb2ffb20fce5b791"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/themichaelhall/coredump/zipball/bfd4ad94a0ae15cf735626dcdb2ffb20fce5b791",
+                "reference": "bfd4ad94a0ae15cf735626dcdb2ffb20fce5b791",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "MichaelHall\\CoreDump\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Michael Hall",
+                    "homepage": "https://michaelhall.se/"
+                }
+            ],
+            "description": "Dump a core file with debug information",
+            "keywords": [
+                "core",
+                "dump",
+                "php"
+            ],
+            "support": {
+                "issues": "https://github.com/themichaelhall/coredump/issues",
+                "source": "https://github.com/themichaelhall/coredump/tree/v2.0.0"
+            },
+            "time": "2022-09-20T16:12:13+00:00",
+            "published-time": "2022-09-20T16:15:15+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -3050,16 +3099,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
                 "shasum": ""
             },
             "require": {
@@ -3114,7 +3163,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -3126,8 +3175,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-12-19T18:43:43+00:00",
+            "published-time": "2026-12-19T18:43:57+00:00"
         }
     ],
     "packages-dev": [
