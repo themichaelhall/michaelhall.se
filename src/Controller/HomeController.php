@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -32,12 +33,23 @@ class HomeController extends BaseController
      * Login action.
      */
     #[Route('/login', name: 'home_login')]
-    public function loginAction(): Response
+    public function loginAction(Request $request): Response
     {
         $form = $this->createFormBuilder()
             ->add('username', TextType::class)
             ->add('password', PasswordType::class)
             ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $username = trim($form->get('username')->getData());
+            $password = trim($form->get('password')->getData());
+
+            // fixme
+            echo "<h1>$username/$password</h1>";
+            die;
+        }
 
         return $this->render(
             'home/login.html.twig',
