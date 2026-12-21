@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ Title }}</title>
+    <link rel="stylesheet" type="text/css" href="{{ StaticFiles }}css/basic-1.2.12.css">
+    <style>
+      p.error label {
+        color: #c00;
+      }
+
+      p.error input {
+        border-color: #c00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </body>
+</html>

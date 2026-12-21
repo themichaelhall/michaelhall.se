@@ -15,13 +15,28 @@ class HomeController extends BaseController
     /**
      * Index action.
      */
-    #[Route('/', name: 'home')]
+    #[Route('/', name: 'home_index')]
     public function indexAction(): Response
     {
         return $this->render(
             'home/index.html.twig',
             [
                 'StaticFiles' => $this->staticFilesUrl,
+            ]
+        );
+    }
+
+    /**
+     * Login action.
+     */
+    #[Route('/login', name: 'home_login')]
+    public function loginAction(): Response
+    {
+        return $this->render(
+            'home/login.html.twig',
+            [
+                'StaticFiles' => $this->staticFilesUrl,
+                'Title' => 'Logga in',
             ]
         );
     }

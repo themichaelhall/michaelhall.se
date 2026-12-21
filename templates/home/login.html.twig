@@ -1,0 +1,14 @@
+{% extends "sitelayout_basic.twig" %}
+{% block content %}
+  <h1>Logga in</h1>
+
+  <form method="post" action="{# Request.Url.PathAndQueryString #}">
+
+    {# {% include 'Parts/inputfield.twig' with {'Id': 'u', 'Field': Model.Form.UsernameField, 'Label': 'Användarnamn', 'Autofocus': true} only %} {% include 'Parts/inputfield.twig' with {'Id': 'p', 'Field': Model.Form.PasswordField, 'Label': 'Lösenord'} only %} #}
+
+    <p>
+      <input type="submit" value="Logga in" />
+    </p>
+
+  </form>
+{% endblock %}

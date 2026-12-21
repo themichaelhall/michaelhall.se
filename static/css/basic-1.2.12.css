@@ -1,0 +1,539 @@
+/*
+ * The MIT License (MIT)
+ * Copyright (c) Michael Hall <https://michaelhall.se/>
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+ * associated documentation files (the "Software"), to deal in the Software without restriction,
+ * including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ * and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do
+ * so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+ * PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+ * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+ * AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+/*************************
+ * RESET
+ *************************/
+
+html,
+body,
+div,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ul,
+li,
+dl,
+dt,
+dd,
+ol,
+hr,
+p,
+a,
+code,
+pre,
+span,
+table,
+tr,
+th,
+td,
+form,
+input,
+select,
+option,
+textarea {
+    border: 0 none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    margin: 0;
+    padding: 0;
+    text-align: inherit;
+    text-decoration: inherit;
+}
+
+/*************************
+ * LAYOUT
+ *************************/
+
+html {
+    height: 100%;
+}
+
+body {
+    background-color: #fff;
+    color: #000;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.6;
+    text-align: left;
+    text-decoration: none;
+}
+
+.content {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+    overflow: auto;
+    padding-bottom: 1.6rem;
+}
+
+.row {
+    overflow: auto;
+}
+
+.col,
+.col-fixed,
+.col-1,
+.col-1-fixed,
+.col-2,
+.col-2-fixed,
+.col-3,
+.col-3-fixed,
+.col-4,
+.col-4-fixed,
+.col-5,
+.col-5-fixed,
+.col-6,
+.col-6-fixed,
+.col-7,
+.col-7-fixed,
+.col-8,
+.col-8-fixed,
+.col-9,
+.col-9-fixed,
+.col-10,
+.col-10-fixed,
+.col-11,
+.col-11-fixed,
+.col-12,
+.col-12-fixed {
+    float: left;
+    overflow: auto;
+}
+
+.col-1,
+.col-1-fixed {
+    width: 8.3333%;
+}
+
+.col-2,
+.col-2-fixed {
+    width: 16.6666%;
+}
+
+.col-3,
+.col-3-fixed {
+    width: 25%;
+}
+
+.col-4,
+.col-4-fixed {
+    width: 33.3333%;
+}
+
+.col-5,
+.col-5-fixed {
+    width: 41.6666%;
+}
+
+.col-6,
+.col-6-fixed {
+    width: 50%;
+}
+
+.col-7,
+.col-7-fixed {
+    width: 58.3333%;
+}
+
+.col-8,
+.col-8-fixed {
+    width: 66.6666%;
+}
+
+.col-9,
+.col-9-fixed {
+    width: 75%;
+}
+
+.col-10,
+.col-10-fixed {
+    width: 83.3333%;
+}
+
+.col-11,
+.col-11-fixed {
+    width: 91.6666%;
+}
+
+.col-12,
+.col-12-fixed {
+    width: 100%;
+}
+
+.col-offset-0,
+.col-offset-0-fixed {
+    margin-left: 0;
+}
+
+.col-offset-1,
+.col-offset-1-fixed {
+    margin-left: 8.3333%;
+}
+
+.col-offset-2,
+.col-offset-2-fixed {
+    margin-left: 16.6666%;
+}
+
+.col-offset-3,
+.col-offset-3-fixed {
+    margin-left: 25%;
+}
+
+.col-offset-4,
+.col-offset-4-fixed {
+    margin-left: 33.3333%;
+}
+
+.col-offset-5,
+.col-offset-5-fixed {
+    margin-left: 41.6666%;
+}
+
+.col-offset-6,
+.col-offset-6-fixed {
+    margin-left: 50%;
+}
+
+.col-offset-7,
+.col-offset-7-fixed {
+    margin-left: 58.3333%;
+}
+
+.col-offset-8,
+.col-offset-8-fixed {
+    margin-left: 66.6666%;
+}
+
+.col-offset-9,
+.col-offset-9-fixed {
+    margin-left: 75%;
+}
+
+.col-offset-10,
+.col-offset-10-fixed {
+    margin-left: 83.3333%;
+}
+
+.col-offset-11,
+.col-offset-11-fixed {
+    margin-left: 91.6666%;
+}
+
+@media screen and (max-width: 840px) {
+    .content {
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+    }
+
+    .col,
+    .col-1,
+    .col-2,
+    .col-3,
+    .col-4,
+    .col-5,
+    .col-6,
+    .col-7,
+    .col-8,
+    .col-9,
+    .col-10,
+    .col-11,
+    .col-12 {
+        float: none;
+        width: 100%;
+    }
+
+    .col-offset-0,
+    .col-offset-1,
+    .col-offset-2,
+    .col-offset-3,
+    .col-offset-4,
+    .col-offset-5,
+    .col-offset-6,
+    .col-offset-7,
+    .col-offset-8,
+    .col-offset-9,
+    .col-offset-10,
+    .col-offset-11 {
+        margin-left: 0;
+    }
+}
+
+/*************************
+ * ELEMENTS
+ *************************/
+
+h1,
+h2,
+h3 {
+    line-height: 1.12;
+}
+
+h1 {
+    font-size: 2.4rem;
+    margin: 2.8rem 1rem 0 1rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 2.4rem 1rem 0 1rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin: 1.8rem 1rem 0 1rem;
+}
+
+h4 {
+    font-size: 1.2rem;
+    margin: 1.8rem 1rem 0 1rem;
+}
+
+h5 {
+    font-size: 1.1rem;
+    margin: 1.8rem 1rem 0 1rem;
+}
+
+h6 {
+    font-size: 1rem;
+    margin: 1.8rem 1rem 0 1rem;
+}
+
+p,
+ul,
+ol,
+dl,
+code,
+table,
+hr {
+    margin: 1.6rem 1rem 0 1rem;
+    overflow: auto;
+}
+
+ul,
+dl {
+    list-style-type: none;
+}
+
+ol {
+    list-style-position: inside;
+}
+
+li ul,
+li ol,
+li dl,
+dt ul,
+dt ol,
+dt dl,
+dd ul,
+dd ol,
+dd dl {
+    margin-top: 0;
+}
+
+hr {
+    border-top: 1px solid #888;
+}
+
+a {
+    color: #1b74ac;
+}
+
+a:hover {
+    opacity: 0.92;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+code {
+    line-height: 1.2;
+    font-family: Consolas, monospace;
+    white-space: pre;
+    display: block;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    line-height: 1;
+    padding: 0.6rem;
+}
+
+/* Wrapper to make table fit in in layout. */
+.table {
+    margin-right: 2rem;
+}
+
+.table table {
+    table-layout: auto;
+    width: 100%;
+}
+
+.table th,
+.table td {
+    /* Needs to override float from col-* classes. */
+    float: none;
+}
+
+@media screen and (max-width: 840px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    h1,
+    h2 {
+        margin: 2rem 1rem 0 1rem;
+    }
+
+    .table table {
+        table-layout: fixed;
+    }
+}
+
+/*************************
+ * FORM
+ *************************/
+
+label {
+    cursor: pointer;
+    display: inline-block;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 0;
+}
+
+input[type=date],
+input[type=datetime-local],
+input[type=email],
+input[type=file],
+input[type=month],
+input[type=number],
+input[type=password],
+input[type=search],
+input[type=tel],
+input[type=text],
+input[type=time],
+input[type=url],
+input[type=week],
+select,
+textarea {
+    background-color: #fefefe;
+    border: 1px solid #b8b8b8;
+    box-sizing: border-box;
+    display: block;
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1;
+    padding: 0.6rem;
+    width: 100%;
+}
+
+textarea {
+    height: 8.2rem;
+    line-height: 1.4;
+}
+
+input[type=button],
+input[type=submit],
+a.button {
+    background-color: #218839;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: block;
+    float: left;
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1;
+    margin-right: 1.6rem;
+    min-width: 12rem;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+input[type=button]:last-child,
+input[type=submit]:last-child,
+a.button:last-child {
+    margin-right: 0;
+}
+
+label:hover,
+input[type=button]:hover,
+input[type=submit]:hover {
+    opacity: 0.92;
+}
+
+input[type=checkbox] {
+    margin-right: 0.6rem;
+}
+
+input[type=date],
+input[type=datetime-local],
+input[type=month],
+input[type=time],
+input[type=week] {
+    padding: 0.4125rem 0.6rem;
+}
+
+input[type=file] {
+    padding: 0.4125rem 0.6rem 0.4125rem 0.4125rem;
+}
+
+select {
+    padding: 0.56875rem 0.6rem;
+}
+
+@media screen and (max-width: 480px) {
+
+    input[type=button],
+    input[type=submit],
+    a.button {
+        margin-right: 0;
+        float: none;
+        width: 100%;
+        margin-bottom: 1.6rem;
+    }
+
+    input[type=button]:last-child,
+    input[type=submit]:last-child,
+    a.button:last-child {
+        margin-bottom: 0;
+    }
+}
