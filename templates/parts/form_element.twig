@@ -1,7 +1,0 @@
-{% set autofocus = autofocus|default(false) %}
-
-<p>
-    {{ form_label(element, label) }}
-    {{ form_widget(element, autofocus ? {'attr': {'autofocus': true}} : {}) }}
-    {{ form_errors(element) }}
-</p>

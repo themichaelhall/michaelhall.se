@@ -23,7 +23,7 @@ class HomeController extends BaseController
         return $this->render(
             'home/index.html.twig',
             [
-                'StaticFiles' => $this->staticFilesUrl,
+                'static_files' => $this->staticFilesUrl,
             ]
         );
     }
@@ -42,8 +42,8 @@ class HomeController extends BaseController
         return $this->render(
             'home/login.html.twig',
             [
-                'StaticFiles' => $this->staticFilesUrl,
-                'Title' => 'Logga in',
+                'static_files' => $this->staticFilesUrl,
+                'title' => 'Logga in',
                 'form' => $form->createView(),
             ]
         );

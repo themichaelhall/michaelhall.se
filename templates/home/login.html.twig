@@ -1,13 +1,13 @@
-{% extends "sitelayout_basic.twig" %}
+{% extends "sitelayout_basic.html.twig" %}
 {% block content %}
 
   <h1>Logga in</h1>
 
   {{ form_start(form) }}
 
-  {% include 'parts/form_element.twig' with {'element': form.username, 'label': 'Användarnamn', 'autofocus': true} only %}
+  {% include 'parts/form_element.html.twig' with { 'element': form.username, 'label': 'Användarnamn', 'autofocus': true} only %}
 
-  {% include 'parts/form_element.twig' with { 'element': form.password, 'label': 'Lösenord'} only %}
+  {% include 'parts/form_element.html.twig' with { 'element': form.password, 'label': 'Lösenord'} only %}
 
   <p>
     <input type="submit" value="Logga in" />
