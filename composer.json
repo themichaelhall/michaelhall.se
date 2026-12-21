@@ -12,6 +12,7 @@
         "monolog/monolog": "2.*",
         "symfony/console": "8.*",
         "symfony/dotenv": "8.*",
+        "symfony/form": "^8.2",
         "symfony/framework-bundle": "8.*",
         "symfony/runtime": "8.*",
         "symfony/twig-bundle": "8.*",

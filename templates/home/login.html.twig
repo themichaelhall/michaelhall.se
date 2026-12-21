@@ -1,14 +1,18 @@
 {% extends "sitelayout_basic.twig" %}
 {% block content %}
+
   <h1>Logga in</h1>
 
-  <form method="post" action="{# Request.Url.PathAndQueryString #}">
+  {{ form_start(form) }}
 
-    {# {% include 'Parts/inputfield.twig' with {'Id': 'u', 'Field': Model.Form.UsernameField, 'Label': 'Användarnamn', 'Autofocus': true} only %} {% include 'Parts/inputfield.twig' with {'Id': 'p', 'Field': Model.Form.PasswordField, 'Label': 'Lösenord'} only %} #}
+  {% include 'parts/form_element.twig' with {'element': form.username, 'label': 'Användarnamn', 'autofocus': true} only %}
 
-    <p>
-      <input type="submit" value="Logga in" />
-    </p>
+  {% include 'parts/form_element.twig' with { 'element': form.password, 'label': 'Lösenord'} only %}
 
-  </form>
+  <p>
+    <input type="submit" value="Logga in" />
+  </p>
+
+  {{ form_end(form) }}
+
 {% endblock %}

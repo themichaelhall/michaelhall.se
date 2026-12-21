@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -32,11 +34,17 @@ class HomeController extends BaseController
     #[Route('/login', name: 'home_login')]
     public function loginAction(): Response
     {
+        $form = $this->createFormBuilder()
+            ->add('username', TextType::class)
+            ->add('password', PasswordType::class)
+            ->getForm();
+
         return $this->render(
             'home/login.html.twig',
             [
                 'StaticFiles' => $this->staticFilesUrl,
                 'Title' => 'Logga in',
+                'form' => $form->createView(),
             ]
         );
     }
