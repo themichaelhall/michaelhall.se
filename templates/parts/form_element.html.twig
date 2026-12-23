@@ -1,7 +1,10 @@
 {% set autofocus = autofocus|default(false) %}
+{% set has_error = element.vars.errors|length > 0 %}
 
-<p>
-  {{ form_label(element, label) }}
+<p{% if has_error %} class="error"{% endif %}>
+  <label for="{{ element.vars.id }}">{{ label }}</label>
   {{ form_widget(element, autofocus ? {'attr': {'autofocus': true }} : {}) }}
-  {{ form_errors(element) }}
+  {% if has_error %}
+    <label for="{{ element.vars.id }}">{{ element.vars.errors|first.message }}</label>
+  {% endif %}
 </p>

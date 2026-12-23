@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Core\Login\LoginHandler;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -46,9 +48,16 @@ class HomeController extends BaseController
             $username = trim($form->get('username')->getData());
             $password = trim($form->get('password')->getData());
 
-            // fixme
-            echo "<h1>$username/$password</h1>";
-            die;
+            $loginHandler = new LoginHandler();
+            $user = $loginHandler->getUserByUsernameAndPassword($username, $password);
+            if ($user !== null) {
+                // fixme: login user
+                return $this->redirectToRoute('home_index');
+            }
+
+            $form->get('password')->addError(
+                new FormError('Felaktigt användarnamn eller lösenord'),
+            );
         }
 
         return $this->render(
