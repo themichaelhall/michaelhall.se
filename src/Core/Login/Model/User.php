@@ -44,6 +44,14 @@ class User
     }
 
     /**
+     * To string.
+     */
+    public function __toString(): string
+    {
+        return $this->username;
+    }
+
+    /**
      * Builds a model from a row.
      *
      * @param array{'Id': int, 'Username': string, 'PasswordHash': string, 'Name': string, 'AllowedModules': string[]} $row The row.

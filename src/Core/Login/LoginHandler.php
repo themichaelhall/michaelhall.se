@@ -6,6 +6,7 @@ namespace App\Core\Login;
 
 use App\Core\Helper\Logger;
 use App\Core\Login\Model\User;
+use App\Core\Login\Model\UserLogin;
 
 /**
  * Login handler class.
@@ -32,5 +33,20 @@ class LoginHandler
         }
 
         return $user;
+    }
+
+    /**
+     * Log in a user.
+     */
+    public function loginUser(User $user): void
+    {
+        Logger::instance()->info('Logging in user ' . $user);
+
+        $cookieValue = bin2hex(random_bytes(32));
+
+        $userLogin = UserLogin::build($user, $cookieValue);
+        $userLogin->create();
+
+        // fixme: return cookie.
     }
 }

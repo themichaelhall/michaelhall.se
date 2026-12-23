@@ -51,7 +51,8 @@ class HomeController extends BaseController
             $loginHandler = new LoginHandler();
             $user = $loginHandler->getUserByUsernameAndPassword($username, $password);
             if ($user !== null) {
-                // fixme: login user
+                $loginHandler->loginUser($user);
+
                 return $this->redirectToRoute('home_index');
             }
 
