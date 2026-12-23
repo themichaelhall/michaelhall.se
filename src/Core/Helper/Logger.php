@@ -32,8 +32,8 @@ class Logger
             self::$instance->pushHandler(
                 new FingersCrossedHandler(
                     new StreamHandler($logFile . '.ERROR.log', \Monolog\Logger::DEBUG),
-                    \Monolog\Logger::WARNING
-                )
+                    \Monolog\Logger::WARNING,
+                ),
             );
 
             // Native mail logger.
@@ -41,8 +41,8 @@ class Logger
                 new FilterHandler(
                     new NativeMailerHandler('hall@michaelhall.se', 'michaelhall notice', 'info@michaelhall.se', \Monolog\Logger::NOTICE),
                     \Monolog\Logger::NOTICE,
-                    \Monolog\Logger::NOTICE
-                )
+                    \Monolog\Logger::NOTICE,
+                ),
             );
         }
 
@@ -52,5 +52,5 @@ class Logger
     /**
      * @var \Monolog\Logger|null My logger.
      */
-    private static \Monolog\Logger|null $instance = null;
+    private static ?\Monolog\Logger $instance = null;
 }

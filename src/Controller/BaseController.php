@@ -34,7 +34,7 @@ abstract class BaseController extends AbstractController
             $requestUrl->getScheme(),
             Host::parse('cdn.' . $requestUrl->getHost()->getHostname()),
             null,
-            UrlPath::parse('/')
+            UrlPath::parse('/'),
         );
     }
 

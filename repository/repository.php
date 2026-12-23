@@ -554,16 +554,12 @@ trait AccountBalanceModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -1104,16 +1100,12 @@ trait BirthdayModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -1661,16 +1653,12 @@ trait BlockedHostModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -2299,16 +2287,12 @@ trait CalendarModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -2845,16 +2829,12 @@ trait CountdownModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -3402,16 +3382,12 @@ trait DailyQuoteModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -4054,16 +4030,12 @@ trait MilonModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -4608,16 +4580,12 @@ trait SettingsModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -5144,16 +5112,12 @@ trait TurfPointsGoalModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -5694,16 +5658,12 @@ trait UserModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -6344,16 +6304,12 @@ trait UserLoginModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
@@ -6979,16 +6935,12 @@ trait WeightGoalModelTrait
     /**
      * Called after a read operation (i.e. select) for the model.
      */
-    protected function onRead(): void
-    {
-    }
+    protected function onRead(): void {}
 
     /**
      * Called after a write operation (i.e. insert, update or delete) for the model.
      */
-    protected function onWrite(): void
-    {
-    }
+    protected function onWrite(): void {}
 
     /**
      * Select all models.
