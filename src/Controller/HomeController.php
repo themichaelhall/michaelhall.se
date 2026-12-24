@@ -49,11 +49,15 @@ class HomeController extends BaseController
             $password = trim($form->get('password')->getData());
 
             $loginHandler = new LoginHandler();
+
             $user = $loginHandler->getUserByUsernameAndPassword($username, $password);
             if ($user !== null) {
-                $loginHandler->loginUser($user);
+                $loginCookie = $loginHandler->loginUser($user);
 
-                return $this->redirectToRoute('home_index');
+                $response = $this->redirectToRoute('home_index');
+                $response->headers->setCookie($loginCookie);
+
+                return $response;
             }
 
             $form->get('password')->addError(

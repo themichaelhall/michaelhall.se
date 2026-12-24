@@ -7,6 +7,7 @@ namespace App\Core\Login;
 use App\Core\Helper\Logger;
 use App\Core\Login\Model\User;
 use App\Core\Login\Model\UserLogin;
+use Symfony\Component\HttpFoundation\Cookie;
 
 /**
  * Login handler class.
@@ -38,7 +39,7 @@ class LoginHandler
     /**
      * Log in a user.
      */
-    public function loginUser(User $user): void
+    public function loginUser(User $user): Cookie
     {
         Logger::instance()->info('Logging in user ' . $user);
 
@@ -47,6 +48,23 @@ class LoginHandler
         $userLogin = UserLogin::build($user, $cookieValue);
         $userLogin->create();
 
-        // fixme: return cookie.
+        $responseCookie = Cookie::create(
+            self::LOGIN_COOKIE_NAME,
+            $cookieValue,
+            (new \DateTimeImmutable())->add(new \DateInterval('P10Y')),
+            '/',
+            null,
+            false,
+            true,
+            false,
+            Cookie::SAMESITE_LAX,
+        );
+
+        return $responseCookie;
     }
+
+    /**
+     * @var string The login cookie name.
+     */
+    private const LOGIN_COOKIE_NAME = 'l';
 }
