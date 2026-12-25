@@ -34,6 +34,16 @@ class User
     }
 
     /**
+     * @param int $id
+     *
+     * @return self|null
+     */
+    public static function loadById(int $id): ?self
+    {
+        return self::selectById($id);
+    }
+
+    /**
      * @param string $username
      *
      * @return self|null

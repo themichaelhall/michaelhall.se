@@ -29,11 +29,28 @@ class UserLogin
     }
 
     /**
+     * @param string $cookieValue
+     *
+     * @return self|null
+     */
+    public static function loadByCookieValue(string $cookieValue): ?self
+    {
+        return self::selectByCookieValue($cookieValue);
+    }
+
+    /**
      * @return self
      */
     public function create(): self
     {
         return $this->insert();
+    }
+
+    /**
+     * @var User $user
+     */
+    public User $user {
+        get => User::loadById($this->userId);
     }
 
     /**

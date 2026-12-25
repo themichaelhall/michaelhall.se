@@ -8,6 +8,7 @@ use App\Core\Helper\Logger;
 use App\Core\Login\Model\User;
 use App\Core\Login\Model\UserLogin;
 use Symfony\Component\HttpFoundation\Cookie;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Login handler class.
@@ -32,6 +33,33 @@ class LoginHandler
 
             return null;
         }
+
+        return $user;
+    }
+
+    /**
+     * Try to get a user by login cookie.
+     */
+    public function getUserByLoginCookie(Request $request): ?User
+    {
+        $loginCookieValue = $request->cookies->get(self::LOGIN_COOKIE_NAME);
+        if ($loginCookieValue === null) {
+            Logger::instance()->debug('No login cookie found');
+
+            return null;
+        }
+
+        Logger::instance()->debug('Login cookie found');
+
+        $userLogin = UserLogin::loadByCookieValue($loginCookieValue);
+        if ($userLogin === null) {
+            Logger::instance()->debug('Login cookie was not valid');
+
+            return null;
+        }
+
+        $user = $userLogin->user;
+        Logger::instance()->info('Logged in user is ' . $user);
 
         return $user;
     }

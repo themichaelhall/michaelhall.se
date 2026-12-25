@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Core\Helper\Logger;
+use App\Core\Login\LoginHandler;
+use App\Core\Login\Model\User;
 use App\Repository\Repository;
 use DataTypes\Net\Host;
 use DataTypes\Net\Url;
@@ -28,8 +31,12 @@ abstract class BaseController extends AbstractController
             $_ENV['DATABASE_PASSWORD'],
         );
 
-        $requestUrl = Url::parse($controllerEvent->getRequest()->getUri());
+        $request = $controllerEvent->getRequest();
 
+        $loginHandler = new LoginHandler();
+        $this->loggedInUser = $loginHandler->getUserByLoginCookie($request);
+
+        $requestUrl = Url::parse($request->getUri());
         $this->staticFilesUrl = Url::fromParts(
             $requestUrl->getScheme(),
             Host::parse('cdn.' . $requestUrl->getHost()->getHostname()),
@@ -42,4 +49,9 @@ abstract class BaseController extends AbstractController
      * Static files url.
      */
     protected private(set) UrlInterface $staticFilesUrl;
+
+    /**
+     * The currently logged in user.
+     */
+    protected private(set) ?User $loggedInUser;
 }
