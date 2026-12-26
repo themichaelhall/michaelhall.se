@@ -15,6 +15,7 @@ use DataTypes\Net\UrlPath;
 use ReflectionAttribute;
 use ReflectionClass;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
 /**
@@ -25,7 +26,7 @@ abstract class BaseController extends AbstractController
     /**
      * On pre action event.
      */
-    public function onPreActionEvent(ControllerEvent $controllerEvent): void
+    public function onPreActionEvent(ControllerEvent $controllerEvent): ?RedirectResponse
     {
         Repository::init(
             $_ENV['DATABASE_CONNECTION_STRING'],
@@ -54,7 +55,14 @@ abstract class BaseController extends AbstractController
                     true,
                 )
             ) {
-                die('Failed'); // fixme: redirect to login page
+                return new RedirectResponse(
+                    $this->generateUrl(
+                        'home_login',
+                        [
+                            'r' => $requestUrl,
+                        ],
+                    ),
+                );
             }
         }
 
@@ -64,6 +72,8 @@ abstract class BaseController extends AbstractController
             null,
             UrlPath::parse('/'),
         );
+
+        return null;
     }
 
     /**

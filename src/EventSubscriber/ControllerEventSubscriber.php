@@ -35,7 +35,13 @@ class ControllerEventSubscriber implements EventSubscriberInterface
         Logger::instance()->info('New request for ' . $controllerEvent->getRequest()->getUri());
 
         if (is_array($controller) && $controller[0] instanceof BaseController) {
-            $controller[0]->onPreActionEvent($controllerEvent);
+            $response = $controller[0]->onPreActionEvent($controllerEvent);
+
+            if ($response !== null) {
+                $controllerEvent->setController(
+                    static fn() => $response,
+                );
+            }
         }
     }
 }

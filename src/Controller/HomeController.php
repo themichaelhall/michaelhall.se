@@ -8,6 +8,7 @@ use App\Core\Login\LoginHandler;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormError;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -54,7 +55,10 @@ class HomeController extends BaseController
             if ($user !== null) {
                 $loginCookie = $loginHandler->loginUser($user);
 
-                $response = $this->redirectToRoute('home_index');
+                $redirectUrl = $request->query->get('r')
+                    ?? $this->generateUrl('home_index');
+
+                $response = new RedirectResponse($redirectUrl);
                 $response->headers->setCookie($loginCookie);
 
                 return $response;
