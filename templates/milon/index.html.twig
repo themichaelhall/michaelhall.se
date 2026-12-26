@@ -14,19 +14,13 @@
 
 {% block content %}
 
-  <p class="stat">
-    <span class="title">title</span>
-    <span class="value">value</span>
-  </p>
+  {% for milon in milons %}
 
-  <p class="stat">
-    <span class="title">title</span>
-    <span class="value">value</span>
-  </p>
+    <p class="stat">
+      <span class="title">{% if(milon.hasChanged) %}✦ {% endif %}{{ milon.name }} ({{ milon.currentWeight }} {{ milon.currentWeight >= milon.expectedWeight ? '+' : '' }}{{ milon.currentWeight - milon.expectedWeight }})</span>
+      <span class="value {{ milon.cssClass }}">{{ milon.currentWeightPercentageString }}</span>
+    </p>
 
-  <p class="stat">
-    <span class="title">title</span>
-    <span class="value">value</span>
-  </p>
+  {% endfor %}
 
 {% endblock %}

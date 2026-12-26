@@ -6,6 +6,8 @@ namespace App\Controller;
 
 use App\Core\Login\LoginRequired;
 use App\Core\Login\Module;
+use App\Module\Milon\Model\Milon;
+use App\Module\Milon\ViewModel\MilonViewModel;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -21,11 +23,21 @@ class MilonController extends BaseController
     #[Route('/milon/', name: 'milon_index')]
     public function indexAction(): Response
     {
+        $models = MilonViewModel::fromModels(
+            Milon::loadAll(),
+        );
+
+        usort(
+            $models,
+            fn(MilonViewModel $m1, MilonViewModel $m2) => $m1->currentWeightPercentage <=> $m2->currentWeightPercentage,
+        );
+
         return $this->render(
             'milon/index.html.twig',
             [
                 'title' => 'Milon',
                 'static_files' => $this->staticFilesUrl,
+                'milons' => $models,
             ],
         );
     }

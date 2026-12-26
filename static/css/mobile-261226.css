@@ -16,3 +16,19 @@ p.stat .value {
     font-weight: bold;
     line-height: 1.2;
 }
+
+.value-success {
+    color: #218839;
+}
+
+.value-ok {
+    color: #677B1E;
+}
+
+.value-warn {
+    color: #8C6822;
+}
+
+.value-fail {
+    color: #BD332E;
+}
