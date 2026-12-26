@@ -1,4 +1,27 @@
 {% extends "sitelayout_mobile.html.twig" %}
+
+{% block extra_css %}
+
+  .content {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  }
+
+{% endblock %}
+
 {% block content %}
-  <h1>Kontobalans</h1>
+
+  <p class="stat">
+    <span class="title">title</span>
+    <span class="value">value</span>
+  </p>
+
+  <p class="stat">
+    <span class="title">title</span>
+    <span class="value">value</span>
+  </p>
+
 {% endblock %}

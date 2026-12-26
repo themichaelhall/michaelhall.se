@@ -1,4 +1,32 @@
 {% extends "sitelayout_mobile.html.twig" %}
+
+{% block extra_css %}
+
+  p.stat .title {
+  font-size: 1.4em;
+  }
+
+  p.stat .value {
+  font-size: 4.6em;
+  }
+
+{% endblock %}
+
 {% block content %}
-  <h1>Milon</h1>
+
+  <p class="stat">
+    <span class="title">title</span>
+    <span class="value">value</span>
+  </p>
+
+  <p class="stat">
+    <span class="title">title</span>
+    <span class="value">value</span>
+  </p>
+
+  <p class="stat">
+    <span class="title">title</span>
+    <span class="value">value</span>
+  </p>
+
 {% endblock %}
