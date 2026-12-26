@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" type="text/css" href="{{ static_files }}css/basic-1.2.12.css">
+    <link rel="stylesheet" type="text/css" href="{{ static_files }}css/mobile-261226.css">
+    <style>
+      {% block extra_css %}
+      {% endblock %}
+    </style>
+    <link rel="icon" type="image/vnd.microsoft.icon" href="{{ static_files }}img/favicon.ico">
+  </head>
+  <body>
+    <div class="content">
+      {% block content %}
+      {% endblock %}
+    </div>
+    <script src="{{ static_files }}js/auto-reload-260522.js"></script>
+  </body>
+</html>

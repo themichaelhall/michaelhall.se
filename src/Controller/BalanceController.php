@@ -21,6 +21,12 @@ class BalanceController extends BaseController
     #[Route('/balance/', name: 'balance_index')]
     public function indexAction(): Response
     {
-        return new Response("Balance index page");
+        return $this->render(
+            'balance/index.html.twig',
+            [
+                'title' => 'Kontobalans',
+                'static_files' => $this->staticFilesUrl,
+            ],
+        );
     }
 }

@@ -21,6 +21,12 @@ class MilonController extends BaseController
     #[Route('/milon/', name: 'milon_index')]
     public function indexAction(): Response
     {
-        return new Response("Milon index page");
+        return $this->render(
+            'milon/index.html.twig',
+            [
+                'title' => 'Milon',
+                'static_files' => $this->staticFilesUrl,
+            ],
+        );
     }
 }
