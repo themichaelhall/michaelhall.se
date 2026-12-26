@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Core\Helper\Logger;
 use App\Core\Login\LoginHandler;
+use App\Core\Login\LoginRequired;
 use App\Core\Login\Model\User;
 use App\Repository\Repository;
 use DataTypes\Net\Host;
 use DataTypes\Net\Url;
 use DataTypes\Net\UrlInterface;
 use DataTypes\Net\UrlPath;
+use ReflectionAttribute;
+use ReflectionClass;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 
@@ -32,11 +34,30 @@ abstract class BaseController extends AbstractController
         );
 
         $request = $controllerEvent->getRequest();
+        $requestUrl = Url::parse($request->getUri());
 
         $loginHandler = new LoginHandler();
         $this->loggedInUser = $loginHandler->getUserByLoginCookie($request);
 
-        $requestUrl = Url::parse($request->getUri());
+        $reflectionController = new ReflectionClass($this);
+        $reflectionAttributes = $reflectionController->getAttributes(
+            LoginRequired::class,
+            ReflectionAttribute::IS_INSTANCEOF,
+        );
+
+        foreach ($reflectionAttributes as $reflectionAttribute) {
+            if (
+                $this->loggedInUser === null
+                || !in_array(
+                    $reflectionAttribute->newInstance()->module,
+                    $this->loggedInUser->allowedModules,
+                    true,
+                )
+            ) {
+                die('Failed'); // fixme: redirect to login page
+            }
+        }
+
         $this->staticFilesUrl = Url::fromParts(
             $requestUrl->getScheme(),
             Host::parse('cdn.' . $requestUrl->getHost()->getHostname()),
