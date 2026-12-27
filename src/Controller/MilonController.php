@@ -41,4 +41,19 @@ class MilonController extends BaseController
             ],
         );
     }
+
+    /**
+     * Edit action.
+     */
+    #[Route('/milon/edit', name: 'milon_edit')]
+    public function editAction(): Response
+    {
+        return $this->render(
+            'milon/edit.html.twig',
+            [
+                'title' => 'Milon',
+                'static_files' => $this->staticFilesUrl,
+            ],
+        );
+    }
 }
