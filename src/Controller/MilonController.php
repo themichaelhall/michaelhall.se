@@ -8,6 +8,7 @@ use App\Core\Login\LoginRequired;
 use App\Core\Login\Module;
 use App\Module\Milon\Model\Milon;
 use App\Module\Milon\ViewModel\MilonViewModel;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -48,11 +49,28 @@ class MilonController extends BaseController
     #[Route('/milon/edit', name: 'milon_edit')]
     public function editAction(): Response
     {
+        $models = Milon::loadAll();
+
+        $formBuilder = $this->createFormBuilder();
+        foreach ($models as $model) {
+            $formBuilder->add(
+                'm' . $model->id,
+                IntegerType::class,
+                [
+                    'label' => $model->name,
+                    // fixme
+                ],
+            );
+        }
+
+        $form = $formBuilder->getForm();
+
         return $this->render(
             'milon/edit.html.twig',
             [
                 'title' => 'Milon',
                 'static_files' => $this->staticFilesUrl,
+                'form' => $form->createView(),
             ],
         );
     }

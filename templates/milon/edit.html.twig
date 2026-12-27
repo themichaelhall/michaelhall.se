@@ -6,6 +6,18 @@
 
 {% block content %}
 
-  <h1>Edit</h1>
+  {{ form_start(form) }}
+
+  {% for element in form %}
+
+    {% include 'parts/form_element.html.twig' with { 'element': element } only %}
+
+  {% endfor %}
+
+  <p>
+    <input type="submit" value="Spara" />
+  </p>
+
+  {{ form_end(form) }}
 
 {% endblock %}

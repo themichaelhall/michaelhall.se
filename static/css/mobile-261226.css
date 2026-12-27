@@ -1,18 +1,22 @@
+body {
+    font-size: 1.4rem;
+}
+
 .content {
-    margin: 1.2em auto 0 auto;
-    max-width: 21em;
+    margin: 1.2rem auto 0 auto;
+    max-width: 21rem;
 }
 
 p.stat .title {
     color: #575757;
     display: block;
-    font-size: 1.8em;
+    font-size: 1.8rem;
     line-height: 1.2;
 }
 
 p.stat .value {
     display: block;
-    font-size: 5.6em;
+    font-size: 5.6rem;
     font-weight: bold;
     line-height: 1.2;
 }

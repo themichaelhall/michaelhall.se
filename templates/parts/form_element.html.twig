@@ -1,4 +1,5 @@
 {% set autofocus = autofocus|default(false) %}
+{% set label = label|default(element.vars.label) %}
 {% set has_error = element.vars.errors|length > 0 %}
 
 <p{% if has_error %} class="error"{% endif %}>
