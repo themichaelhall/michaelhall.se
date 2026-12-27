@@ -9,6 +9,7 @@ use App\Core\Login\Module;
 use App\Module\Milon\Model\Milon;
 use App\Module\Milon\ViewModel\MilonViewModel;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -84,7 +85,20 @@ class MilonController extends BaseController
 
         $form->handleRequest($request);
 
-        // fixme: update models
+        if ($form->isSubmitted() && $form->isValid()) {
+            foreach ($models as $model) {
+                $newCurrentWeight = $form->get('m' . $model->id)->getData();
+                if ($newCurrentWeight !== $model->currentWeight) {
+                    $model->currentWeight = $newCurrentWeight;
+                    $model->lastChangeTimestamp = time();
+                    $model->save();
+                }
+            }
+
+            return new RedirectResponse(
+                $this->generateUrl('milon_index'),
+            );
+        }
 
         return $this->render(
             'milon/edit.html.twig',
