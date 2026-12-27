@@ -36,3 +36,11 @@ p.stat .value {
 .value-fail {
     color: #BD332E;
 }
+
+p.error label {
+    color: #c00;
+}
+
+p.error input {
+    border-color: #c00;
+}

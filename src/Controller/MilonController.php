@@ -9,8 +9,10 @@ use App\Core\Login\Module;
 use App\Module\Milon\Model\Milon;
 use App\Module\Milon\ViewModel\MilonViewModel;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Constraints\Range;
 
 /**
  * Milon controller class.
@@ -47,23 +49,42 @@ class MilonController extends BaseController
      * Edit action.
      */
     #[Route('/milon/edit', name: 'milon_edit')]
-    public function editAction(): Response
+    public function editAction(Request $request): Response
     {
         $models = Milon::loadAll();
 
         $formBuilder = $this->createFormBuilder();
         foreach ($models as $model) {
+            $min = $model->currentWeight - 10;
+            $max = $model->currentWeight + 10;
+
             $formBuilder->add(
                 'm' . $model->id,
                 IntegerType::class,
                 [
                     'label' => $model->name,
-                    // fixme
+                    'data' => $model->currentWeight,
+                    'attr' => [
+                        'min' => $min,
+                        'max' => $max,
+                        'step' => 1,
+                    ],
+                    'constraints' => [
+                        new Range(
+                            min: $min,
+                            max: $max,
+                            notInRangeMessage: 'Felaktigt värde',
+                        ),
+                    ],
                 ],
             );
         }
 
         $form = $formBuilder->getForm();
+
+        $form->handleRequest($request);
+
+        // fixme: update models
 
         return $this->render(
             'milon/edit.html.twig',
